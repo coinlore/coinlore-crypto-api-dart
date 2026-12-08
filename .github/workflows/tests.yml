@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"  # weekly live check against the real API
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        sdk: ["3.3", stable]
+        include:
+          - { os: macos-latest, sdk: stable }
+          - { os: windows-latest, sdk: stable }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - run: dart analyze --fatal-infos
+      - run: dart test
+      # The formatter's output differs between SDK versions; check it on one.
+      - if: matrix.sdk == 'stable' && matrix.os == 'ubuntu-latest'
+        run: dart format --output=none --set-exit-if-changed .
+      # The library must compile for the web, for Flutter Web apps.
+      - run: dart compile js -o example.js example/example.dart
+
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart test test/live_test.dart
+        env:
+          COINLORE_LIVE: "1"

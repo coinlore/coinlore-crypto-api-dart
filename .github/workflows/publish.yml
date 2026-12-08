@@ -1,0 +1,18 @@
+name: Publish to pub.dev
+
+# Runs when a tag such as v1.0.0 is pushed. The tag must match the version in
+# pubspec.yaml. Uses pub.dev automated publishing: no stored token. Enable it on
+# pub.dev under the package's Admin tab: repository coinlore/coinlore-crypto-api-dart,
+# tag pattern v{{version}}, and require the GitHub environment pub.dev.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+*"
+
+jobs:
+  publish:
+    permissions:
+      id-token: write
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      environment: pub.dev

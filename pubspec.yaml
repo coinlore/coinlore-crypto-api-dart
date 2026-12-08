@@ -1,0 +1,25 @@
+name: coinlore_crypto_api
+description: >-
+  Free cryptocurrency API for Dart and Flutter. Live crypto prices, historical
+  OHLCV, market data, technical analysis and forecasts. No API key required.
+version: 1.0.0
+homepage: https://www.coinlore.com/cryptocurrency-data-api
+repository: https://github.com/coinlore/coinlore-crypto-api-dart
+issue_tracker: https://github.com/coinlore/coinlore-crypto-api-dart/issues
+documentation: https://www.coinlore.com/cryptocurrency-data-api
+topics:
+  - crypto
+  - cryptocurrency
+  - bitcoin
+  - api
+  - market-data
+
+environment:
+  sdk: ^3.3.0
+
+dependencies:
+  http: ^1.2.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
